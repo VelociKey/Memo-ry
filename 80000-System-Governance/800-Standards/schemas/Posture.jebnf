@@ -1,0 +1,9 @@
+# MEMO-RY: Endpoint Posture Schema
+# Taxonomy: 06000-06999 (Memory & Distribution)
+
+Posture {
+    OS = "{{STRING}}"; # e.g., "linux", "windows"
+    Arch = "{{STRING}}"; # e.g., "amd64", "arm64"
+    InstalledPackages = ["{{STRING}}"];
+    RiskFactors = ["{{STRING}}"]; # e.g., "LowStorage", "UnsignedBinary"
+}

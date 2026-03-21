@@ -1,0 +1,2 @@
+# SignedEnvelope Schema
+SignedEnvelope = "OriginatorID" {{STRING}} [ "TargetAllowList" [ {{STRING}} ] ] [ "PayloadHash" {{STRING}} ] [ "ExpirationZulu" {{TIMESTAMP}} ] [ "Signature" {{STRING}} ] [ "BlockMapHashes" [ {{STRING}} ] ] [ "MerkleRoot" {{STRING}} ] [ "InnerSignatureHash" {{STRING}} ] ;

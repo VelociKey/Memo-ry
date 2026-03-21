@@ -1,0 +1,24 @@
+# MEMO-RY: Release Delta Schema
+# Taxonomy: 06000-06999 (Memory & Distribution)
+
+ReleaseDelta {
+    # Lineage Bounds
+    SourceVersion = "{{SEMVER}}";
+    TargetVersion = "{{SEMVER}}";
+    
+    # Payload Identity
+    DeltaHash = "{{SHA256}}";
+    TotalSizePayload = {{INT}}; # In bytes
+    
+    # Required Execution Agency
+    # MEMO-RY natively recognizes: Text-Diff, File-Transfer
+    RequiredAgency = "Text-Diff" / "File-Transfer" / "{{STRING}}";
+    
+    # Agency configuration
+    AgencyArguments = {
+        "{{STRING}}" = "{{STRING}}";
+    }
+
+    # Verification Metadata
+    TargetContentHash = "{{SHA256}}"; # Post-application verification hash
+}

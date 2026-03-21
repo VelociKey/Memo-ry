@@ -1,0 +1,23 @@
+# MEMO-RY: Subscription Contract Schema
+# Taxonomy: 06000-06999 (Memory & Distribution)
+
+Subscription {
+    # Participant Identity
+    EndpointID = "{{UUID}}";
+    ChannelID = "{{UUID}}";
+    
+    # State Synchronization
+    CurrentLocalVersion = "{{SEMVER}}";
+    TargetVersion = "{{SEMVER}}"; # "latest" or specific version
+    
+    # Operational parameters
+    PollingIntervalSeconds = {{INT}};
+    
+    # Capability Negotiation
+    SupportedAgencies = ["Text-Diff", "File-Transfer", "{{STRING}}"];
+    PreferredCompression = "GZIP" / "ZSTD" / "None";
+
+    # Governance metadata
+    LastCheckZulu = "{{TIMESTAMP_ISO8601}}";
+    Status = "Active" / "Paused" / "Revoked";
+}

@@ -1,0 +1,8 @@
+# MEMO-RY: Hardware Identity Schema
+# Taxonomy: 06000-06999 (Memory & Distribution)
+
+HardwareIdentity {
+    SVID = "{{SPIFFE_ID}}"; # e.g., spiffe://fleet.local/node/UUID
+    PublicKey = "{{PEM_STRING}}";
+    IssuedAt = "{{TIMESTAMP_ISO8601}}";
+}

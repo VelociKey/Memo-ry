@@ -1,0 +1,8 @@
+# ChannelManifest Schema
+ChannelManifest = "ID" {{STRING}} "Name" {{STRING}} "Family" {{STRING}} "DistributionType" {{STRING}} "SecurityFacets" [ {{STRING}} ] [ "AuthMatchingTags" { {{STRING}} {{STRING}} } ] "Publisher" PublisherMetadata "CurrentVersion" {{STRING}} "ContentHash" {{STRING}} "DiffRetentionCount" {{INTEGER}} "ArchivedVersions" [ {{STRING}} ] [ "Execution" ExecutionConfig ] "ActivationTime" {{TIMESTAMP}} [ "Dependencies" { {{STRING}} {{STRING}} } ] [ "MerkleRoot" {{STRING}} ] ;
+
+PublisherMetadata = "Author" {{STRING}} "TimeZulu" {{TIMESTAMP}} "ProducedAt" {{STRING}} "Signature" {{STRING}} "SignatureType" {{STRING}} ;
+
+ExecutionConfig = "Agency" {{STRING}} [ "AgencyArgs" { {{STRING}} {{STRING}} } ] [ "HealthProbe" ProbeConfig ] ;
+
+ProbeConfig = "ProbeAgency" {{STRING}} [ "ProbeArgs" { {{STRING}} {{STRING}} } ] ;

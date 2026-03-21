@@ -1,0 +1,3 @@
+# NodeGovernance Schema
+NodeGovernance = "NodeID" {{STRING}} [ "Roles" [ {{STRING}} ] ] [ "TunerConfig" [ TunerConfig ] ] ;
+TunerConfig = "AutoUpdate" {{BOOLEAN}} ;

@@ -1,0 +1,15 @@
+# MEMO-RY: Telemetry Record Schema
+# Taxonomy: 06000-06999 (Memory & Distribution)
+
+TelemetryRecord {
+    EndpointID = "{{UUID}}";
+    ChannelID = "{{UUID}}";
+    AppliedVersion = "{{SEMVER}}";
+    Status = "SUCCESS" / "FAILURE";
+    StartZulu = "{{TIMESTAMP_ISO8601}}";
+    StopZulu = "{{TIMESTAMP_ISO8601}}";
+    HashVerified = {{BOOL}};
+    Category = "Network" / "Storage" / "Execution" / "Validation" / "None";
+    ErrorCode = "{{STRING}}"; # e.g., "HASH_MISMATCH", "TIMEOUT", "SIGNATURE_INVALID"
+    ErrorMessage = "{{STRING}}";
+}

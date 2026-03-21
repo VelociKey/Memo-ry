@@ -1,0 +1,46 @@
+# MEMO-RY: Channel Manifest Schema
+# Taxonomy: 06000-06999 (Memory & Distribution)
+
+ChannelManifest {
+    # Identity & Domain
+    ID = "{{UUID}}";
+    Name = "{{STRING}}";
+    Family = "{{STRING}}"; # Family Designation for operational grouping
+    
+    # Governance & Access
+    DistributionType = "Subscribable (Open)" / "Subscribable (Authenticated)" / "Assigned";
+    SecurityFacets = ["public", "internal", "trade-secret", "{{STRING}}"];
+    AuthMatchingTags = {
+        "{{STRING}}" = "{{STRING}}"; # Organizational facets for matrix matching
+    };
+
+    # Publisher Metadata
+    Publisher {
+        Author = "{{STRING}}";
+        TimeZulu = "{{TIMESTAMP_ISO8601}}";
+        ProducedAt = "{{STRING}}"; # System/Environment ID for SBOM trace
+        Signature = "{{STRING}}";
+        SignatureType = "Ed25519" / "RSA-4096" / "TPM-Hashed";
+    }
+
+    # Content & Lineage
+    CurrentVersion = "{{SEMVER}}";
+    ContentHash = "{{SHA256}}";
+    
+    # Retention Policy
+    DiffRetentionCount = {{INT}}; # Maintain history for N versions
+    ArchivedVersions = ["{{SEMVER}}"];
+
+    # Agency & Inflation
+    Execution {
+        Agency = "Text-Diff" / "File-Transfer" / "LLM-Patcher" / "{{STRING}}";
+        AgencyArgs = {
+            "{{STRING}}" = "{{STRING}}"; # Arguments passed to the inflating agency
+        };
+    }
+
+    # Dependency Graph
+    Dependencies = {
+        "{{CHANNEL_ID}}" = "{{SEMVER}}";
+    };
+}

@@ -1,0 +1,2 @@
+# RolloutSignal Schema
+RolloutSignal = "ChannelID" {{STRING}} "TargetVersion" {{STRING}} "Command" {{STRING}} "QuorumThreshold" {{INTEGER}} "ExpirationZulu" {{TIMESTAMP}} ;
