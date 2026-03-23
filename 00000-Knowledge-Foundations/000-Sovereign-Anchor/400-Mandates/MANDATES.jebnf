@@ -1,0 +1,9 @@
+::Sovereign::Fabric::Mandates::v1
+Workspace "MEMO-RY"
+Owner "Any"
+
+Mandates [
+    "Strict hierarchical taxonomy (nnnnn -> nnn -> nnn)"
+    "jeBNF-native configuration and metadata"
+    "SLOG migration for all Go services"
+]

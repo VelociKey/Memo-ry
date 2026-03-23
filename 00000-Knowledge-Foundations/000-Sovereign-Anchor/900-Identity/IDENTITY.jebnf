@@ -1,0 +1,5 @@
+::Sovereign::Fabric::Identity::v1
+URI "silo://06MEMO/MEMO-RY"
+Label "MEMO-RY"
+Silo "06MEMO"
+Workspace "MEMO-RY"
