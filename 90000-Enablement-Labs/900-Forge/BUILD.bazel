@@ -1,0 +1,31 @@
+# MEMO-RY — Central Workspace Harness
+# Pulse 1: Centralized Process Alignment
+
+load("//00SDLC/OlympusBuilder:defs.bzl", "sovereign_vertical_slice")
+
+sovereign_vertical_slice(
+    name = "memory",
+    org = "VelociKey",
+    components = [
+        {
+            "name": "memo-node",
+            "type": "GO_BACKEND",
+            "srcs": ["//06MEMO/MEMO-RY/21000-Core-Engines/Node:main.go"],
+        },
+        {
+            "name": "memo-boot",
+            "type": "GO_BACKEND",
+            "srcs": ["//06MEMO/MEMO-RY/21000-Core-Engines/Node/boot:main.go"],
+        },
+        {
+            "name": "memo-ctl",
+            "type": "GO_BACKEND",
+            "srcs": ["//06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/memo-ctl:main.go"],
+        },
+        {
+            "name": "verification-loop",
+            "type": "GO_BACKEND",
+            "srcs": ["//06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/verification-loop:main.go"],
+        }
+    ],
+)

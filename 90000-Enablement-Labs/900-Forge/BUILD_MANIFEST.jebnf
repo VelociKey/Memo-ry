@@ -1,0 +1,32 @@
+::Olympus::Forge::BuildManifest::v1 {
+    Project = "MEMO-RY";
+    Org = "VelociKey";
+    
+    Components [
+        Component "memo-node" {
+            Type = "GO_BACKEND";
+            SourcePath = "21000-Core-Engines/Node";
+            Main = "main.go";
+        },
+        Component "memo-boot" {
+            Type = "GO_BACKEND";
+            SourcePath = "21000-Core-Engines/Node/boot";
+            Main = "main.go";
+        },
+        Component "memo-ctl" {
+            Type = "GO_BACKEND";
+            SourcePath = "90000-Enablement-Labs/90100-Execution-Points/memo-ctl";
+            Main = "main.go";
+        },
+        Component "verification-loop" {
+            Type = "GO_BACKEND";
+            SourcePath = "90000-Enablement-Labs/90100-Execution-Points/verification-loop";
+            Main = "main.go";
+        }
+    ];
+
+    Deployment {
+        DefaultTarget = "NATIVE";
+        AllowedTargets = [ "NATIVE", "PODMAN", "GCP" ];
+    }
+}
