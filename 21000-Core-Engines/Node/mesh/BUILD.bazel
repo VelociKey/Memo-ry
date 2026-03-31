@@ -1,0 +1,38 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "mesh",
+    srcs = [
+        "anycast.go",
+        "election.go",
+        "liquid_compute.go",
+        "peer_rescue.go",
+        "role_evolution.go",
+        "topology.go",
+    ],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/21000-Core-Engines/Node/mesh",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//00SDLC/OlympusFabric/A2A/transport",
+        "//00SDLC/OlympusGrammar/20000-Context-Bridges/210-OlympusGrammar/P0100-Identity/120-IR",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Tuner",
+    ],
+)
+
+go_test(
+    name = "mesh_test",
+    srcs = [
+        "anycast_test.go",
+        "election_test.go",
+        "integration_test.go",
+        "liquid_compute_test.go",
+        "peer_rescue_test.go",
+        "role_evolution_test.go",
+        "topology_test.go",
+    ],
+    embed = [":mesh"],
+    deps = [
+        "//00SDLC/OlympusFabric/A2A/transport",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Tuner",
+    ],
+)

@@ -1,0 +1,15 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "verification",
+    srcs = [
+        "checksum.go",
+        "differential_puller.go",
+        "hashing.go",
+        "merkle.go",
+        "signing.go",
+        "sparse.go",
+    ],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/publisher/verification",
+    visibility = ["//visibility:public"],
+)

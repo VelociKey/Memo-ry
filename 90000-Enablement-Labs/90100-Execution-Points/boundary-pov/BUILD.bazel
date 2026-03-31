@@ -1,0 +1,20 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "boundary-pov_lib",
+    srcs = ["main.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/boundary-pov",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Node/mesh",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Node/security",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Tuner",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+    ],
+)
+
+go_binary(
+    name = "boundary-pov",
+    embed = [":boundary-pov_lib"],
+    visibility = ["//visibility:public"],
+)

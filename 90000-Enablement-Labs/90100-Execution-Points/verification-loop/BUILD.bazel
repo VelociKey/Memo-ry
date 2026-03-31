@@ -1,1 +1,20 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
 exports_files(["main.go"])
+
+go_library(
+    name = "verification-loop_lib",
+    srcs = ["main.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/verification-loop",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/codec",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+    ],
+)
+
+go_binary(
+    name = "verification-loop",
+    embed = [":verification-loop_lib"],
+    visibility = ["//visibility:public"],
+)

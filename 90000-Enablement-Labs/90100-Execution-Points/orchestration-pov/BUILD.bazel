@@ -1,0 +1,18 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "orchestration-pov_lib",
+    srcs = ["main.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/orchestration-pov",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Hub/endpoints",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Tuner",
+    ],
+)
+
+go_binary(
+    name = "orchestration-pov",
+    embed = [":orchestration-pov_lib"],
+    visibility = ["//visibility:public"],
+)

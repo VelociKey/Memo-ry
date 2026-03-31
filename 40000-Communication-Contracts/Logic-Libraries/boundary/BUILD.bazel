@@ -1,0 +1,21 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "boundary",
+    srcs = [
+        "interfaces.go",
+        "recursive_envelope.go",
+    ],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/boundary",
+    visibility = ["//visibility:public"],
+    deps = ["//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain"],
+)
+
+go_test(
+    name = "boundary_test",
+    srcs = ["recursive_envelope_test.go"],
+    deps = [
+        ":boundary",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+    ],
+)

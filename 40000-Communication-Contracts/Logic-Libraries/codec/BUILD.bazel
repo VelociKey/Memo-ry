@@ -1,0 +1,11 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "codec",
+    srcs = [
+        "execution.go",
+        "jebnf_codec.go",
+    ],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/codec",
+    visibility = ["//visibility:public"],
+)

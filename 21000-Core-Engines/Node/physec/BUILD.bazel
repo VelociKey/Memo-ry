@@ -1,0 +1,12 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "physec",
+    srcs = [
+        "cold_sync.go",
+        "satchel_ingestor.go",
+    ],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/21000-Core-Engines/Node/physec",
+    visibility = ["//visibility:public"],
+    deps = ["//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain"],
+)

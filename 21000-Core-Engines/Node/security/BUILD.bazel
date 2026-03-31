@@ -1,0 +1,44 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "security",
+    srcs = [
+        "encryption.go",
+        "hardware_passport.go",
+        "hybrid_signer.go",
+        "infra_probe.go",
+        "mesh_auth.go",
+        "posture_digest.go",
+        "sandbox.go",
+        "side_channel.go",
+        "snapshot_manager.go",
+        "snapshot_spike.go",
+        "tpm_store.go",
+        "zk_snark.go",
+    ],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/21000-Core-Engines/Node/security",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/codec",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+    ],
+)
+
+go_test(
+    name = "security_test",
+    srcs = [
+        "encryption_test.go",
+        "hardware_passport_test.go",
+        "hybrid_signer_test.go",
+        "infra_probe_test.go",
+        "mesh_auth_test.go",
+        "posture_digest_test.go",
+        "sandbox_test.go",
+        "side_channel_test.go",
+        "snapshot_manager_test.go",
+        "snapshot_spike_test.go",
+        "tpm_store_test.go",
+        "zk_snark_test.go",
+    ],
+    deps = [":security"],
+)

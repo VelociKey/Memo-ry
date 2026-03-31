@@ -1,0 +1,31 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "governance",
+    srcs = [
+        "parser.go",
+        "pathfinder.go",
+        "policy_agency.go",
+        "substrate_mutator.go",
+    ],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/21000-Core-Engines/Node/governance",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/codec",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+    ],
+)
+
+go_test(
+    name = "governance_test",
+    srcs = [
+        "parser_test.go",
+        "pathfinder_test.go",
+        "policy_agency_test.go",
+        "substrate_mutator_test.go",
+    ],
+    deps = [
+        ":governance",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+    ],
+)

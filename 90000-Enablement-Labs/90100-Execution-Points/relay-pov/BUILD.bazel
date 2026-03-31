@@ -1,0 +1,20 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "relay-pov_lib",
+    srcs = ["main.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/relay-pov",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Relay/cache",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Relay/server",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+        "@com_connectrpc_connect//:connect",
+    ],
+)
+
+go_binary(
+    name = "relay-pov",
+    embed = [":relay-pov_lib"],
+    visibility = ["//visibility:public"],
+)

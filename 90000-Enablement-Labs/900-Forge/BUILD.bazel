@@ -5,7 +5,6 @@ load("//00SDLC/OlympusBuilder:defs.bzl", "sovereign_vertical_slice")
 
 sovereign_vertical_slice(
     name = "memory",
-    org = "VelociKey",
     components = [
         {
             "name": "memo-node",
@@ -26,6 +25,7 @@ sovereign_vertical_slice(
             "name": "verification-loop",
             "type": "GO_BACKEND",
             "srcs": ["//06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/verification-loop:main.go"],
-        }
+        },
     ],
+    org = "VelociKey",
 )

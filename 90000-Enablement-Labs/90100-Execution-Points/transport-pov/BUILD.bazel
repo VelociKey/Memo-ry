@@ -1,0 +1,21 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "transport-pov_lib",
+    srcs = ["main.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/transport-pov",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Hub/endpoints",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Hub/physec",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Node/mesh",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Node/physec",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Node/security",
+    ],
+)
+
+go_binary(
+    name = "transport-pov",
+    embed = [":transport-pov_lib"],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,19 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "autonomy-pov_lib",
+    srcs = ["main.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/autonomy-pov",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Hub/catalog",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Node/governance",
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Node/mesh",
+    ],
+)
+
+go_binary(
+    name = "autonomy-pov",
+    embed = [":autonomy-pov_lib"],
+    visibility = ["//visibility:public"],
+)

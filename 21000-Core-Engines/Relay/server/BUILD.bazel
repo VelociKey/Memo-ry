@@ -1,0 +1,13 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "server",
+    srcs = ["service.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/21000-Core-Engines/Relay/server",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//06MEMO/MEMO-RY/21000-Core-Engines/Relay/cache",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+        "@com_connectrpc_connect//:connect",
+    ],
+)

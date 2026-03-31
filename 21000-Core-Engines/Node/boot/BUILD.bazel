@@ -1,1 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
 exports_files(["main.go"])
+
+go_library(
+    name = "boot_lib",
+    srcs = ["main.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/21000-Core-Engines/Node/boot",
+    visibility = ["//visibility:private"],
+)
+
+go_binary(
+    name = "boot",
+    embed = [":boot_lib"],
+    visibility = ["//visibility:public"],
+)

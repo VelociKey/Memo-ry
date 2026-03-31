@@ -1,0 +1,9 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "endpoints",
+    srcs = ["d_hub.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/21000-Core-Engines/Hub/endpoints",
+    visibility = ["//visibility:public"],
+    deps = ["//00SDLC/OlympusFabric/A2A/transport"],
+)

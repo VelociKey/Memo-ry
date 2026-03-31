@@ -1,0 +1,16 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "core",
+    srcs = [
+        "lineage.go",
+        "publisher.go",
+    ],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/publisher/core",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/boundary",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/publisher/verification",
+    ],
+)

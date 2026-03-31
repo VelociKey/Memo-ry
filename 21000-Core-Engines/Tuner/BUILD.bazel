@@ -1,0 +1,43 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "Tuner",
+    srcs = [
+        "concurrent_fetch.go",
+        "guard.go",
+        "healing.go",
+        "lifecycle.go",
+        "pacer.go",
+        "predictive_pruner.go",
+        "pruner.go",
+        "signaling.go",
+        "tuner.go",
+    ],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/21000-Core-Engines/Tuner",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/boundary",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/publisher/verification",
+    ],
+)
+
+go_test(
+    name = "Tuner_test",
+    srcs = [
+        "concurrent_fetch_test.go",
+        "guard_test.go",
+        "healing_test.go",
+        "lifecycle_test.go",
+        "pacer_test.go",
+        "predictive_pruner_test.go",
+        "pruner_test.go",
+        "signaling_test.go",
+        "tuner_test.go",
+    ],
+    deps = [
+        ":Tuner",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/publisher/verification",
+    ],
+)

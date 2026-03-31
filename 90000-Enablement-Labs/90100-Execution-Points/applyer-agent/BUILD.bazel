@@ -1,0 +1,14 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "applyer-agent_lib",
+    srcs = ["main.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/applyer-agent",
+    visibility = ["//visibility:private"],
+)
+
+go_binary(
+    name = "applyer-agent",
+    embed = [":applyer-agent_lib"],
+    visibility = ["//visibility:public"],
+)

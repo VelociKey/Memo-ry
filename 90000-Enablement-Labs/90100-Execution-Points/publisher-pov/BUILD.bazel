@@ -1,0 +1,20 @@
+load("@io_bazel_rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "publisher-pov_lib",
+    srcs = ["main.go"],
+    importpath = "olympus.fleet/06MEMO/MEMO-RY/90000-Enablement-Labs/90100-Execution-Points/publisher-pov",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/domain",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/publisher/agencies",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/publisher/core",
+        "//06MEMO/MEMO-RY/40000-Communication-Contracts/Logic-Libraries/publisher/verification",
+    ],
+)
+
+go_binary(
+    name = "publisher-pov",
+    embed = [":publisher-pov_lib"],
+    visibility = ["//visibility:public"],
+)
